@@ -229,6 +229,14 @@ const home = page({
 });
 
 /* ---------- Project pages ---------- */
+// The 3D viewer script. The main site keeps a local copy (a path relative to its root, e.g.
+// js/vendor/model-viewer-3.5.0.min.js): copy it over and point project pages (one folder down)
+// at it. A full URL is used as is; if the local copy is missing, fall back to the CDN.
+function modelViewerSrc() {
+    const src = (W.SITE_CONFIG && W.SITE_CONFIG.modelViewerSrc) || '';
+    if (/^https?:/.test(src)) return src;
+    return use(src) ? '../' + src : 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+}
 function projectPage(p) {
     const gallery = (p.gallery && p.gallery.length ? p.gallery : [p.cover]).map((g) => use(g)).filter(Boolean);
     const model = use(p.model);
@@ -242,7 +250,7 @@ function projectPage(p) {
             keywords: (p.tags || []).join(', '), creator: { '@type': 'Person', name, url: CFG.siteUrl } },
         title: p.title + ' | ' + name,
         description: p.summary,
-        extraHead: model ? `<script type="module" src="${esc((W.SITE_CONFIG && W.SITE_CONFIG.modelViewerSrc) || 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js')}"></script>` : '',
+        extraHead: model ? `<script type="module" src="${esc(modelViewerSrc())}"></script>` : '',
         body: `
     <article class="section"><div class="wrap narrow">
         <a class="back" href="../index.html#projects">← All projects</a>
