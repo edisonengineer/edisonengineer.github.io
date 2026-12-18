@@ -218,9 +218,9 @@ const home = page({
 
     ${credentials.length ? `<section class="section" id="certificates"><div class="wrap">
         <h2>Certificates &amp; honours</h2>
-        ${badges.map((b) => `<a class="badge" href="${esc(b.url)}" target="_blank" rel="noopener">
+        ${badges.length ? `<div class="badges">${badges.map((b) => `${b.url ? `<a class="badge" href="${esc(b.url)}" target="_blank" rel="noopener">` : '<div class="badge">'}
             <img src="${esc(b.image)}" alt="${esc(b.title)} badge" width="104" height="104" loading="lazy">
-            <span><small>Verified badge</small><strong>${esc(b.title)}</strong><span>${esc(b.issuer || '')}</span><u>Verify on Credly</u></span></a>`).join('')}
+            <span><small>${b.url ? 'Verified badge' : 'Certification'}</small><strong>${esc(b.title)}</strong><span>${esc(b.issuer || '')}</span>${b.url ? '<u>Verify on Credly</u>' : ''}</span>${b.url ? '</a>' : '</div>'}`).join('')}</div>` : ''}
         <ul class="certs">${certificates.map((c) => {
             const f = use(c.file);
             return `<li><strong>${esc(c.title)}</strong><span>${esc(c.issuer)}</span>

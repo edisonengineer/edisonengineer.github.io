@@ -14,7 +14,9 @@
   "excludeCertificates": ["Certified SOLIDWORKS Associate (CSWA) Cert Prep", "CSWA Exam Preparation (SOLIDWORKS)"],
   "badges": [
     { "title": "SOLIDWORKS Design Associate (CSWA)", "issuer": "Dassault Systèmes",
-      "image": "cswa-design-badge.png", "url": "https://www.credly.com/badges/193d73c7-6bb7-4826-a5a5-3d6ace13dd12" }
+      "image": "cswa-design-badge.png", "url": "https://www.credly.com/badges/193d73c7-6bb7-4826-a5a5-3d6ace13dd12" },
+    { "title": "SOLIDWORKS Additive Manufacturing Associate", "issuer": "Dassault Systèmes",
+      "image": "additive-manufacturing-badge.png", "url": "" }
   ],
   "_badges": "Digital badges shown at the top of Certificates & honours. Put the picture in static/ and give its file name.",
   "pdfProjects": [],
