@@ -65,6 +65,9 @@ const engineering = projects.filter((p) => p.category === 'engineering');
 const graphic = projects.filter((p) => p.category === 'graphic');
 const certificates = (W.CERTIFICATES || [])
     .filter((c) => c.portfolio !== false && !(CFG.excludeCertificates || []).includes(c.title));
+// Digital badges (portfolio.config.json → badges): picture in static/, link to the public credential page
+const badges = CFG.badges || [];
+const credentials = badges.map((b) => ({ title: b.title, issuer: b.issuer })).concat(certificates);   // for the PDF and search engines
 
 /* ---------- Page parts ---------- */
 const name = CV.name;
@@ -162,7 +165,7 @@ const personLd = {
     knowsAbout: (CV.skills || []).map((x) => String(x).split(':')[0].trim()),
     knowsLanguage: (CV.languages || []).map((x) => String(x).split('(')[0].trim()),
     sameAs: [CV.linkedin, CFG.mainSiteUrl].filter(Boolean),
-    hasCredential: certificates.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.title, ...(c.issuer ? { recognizedBy: { '@type': 'Organization', name: c.issuer } } : {}) }))
+    hasCredential: credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.title, ...(c.issuer ? { recognizedBy: { '@type': 'Organization', name: c.issuer } } : {}) }))
 };
 const home = page({
     url: CFG.siteUrl, jsonld: personLd,
@@ -213,8 +216,11 @@ const home = page({
         </div>
     </div></section>
 
-    ${certificates.length ? `<section class="section" id="certificates"><div class="wrap">
+    ${credentials.length ? `<section class="section" id="certificates"><div class="wrap">
         <h2>Certificates &amp; honours</h2>
+        ${badges.map((b) => `<a class="badge" href="${esc(b.url)}" target="_blank" rel="noopener">
+            <img src="${esc(b.image)}" alt="${esc(b.title)} badge" width="104" height="104" loading="lazy">
+            <span><small>Verified badge</small><strong>${esc(b.title)}</strong><span>${esc(b.issuer || '')}</span><u>Verify on Credly</u></span></a>`).join('')}
         <ul class="certs">${certificates.map((c) => {
             const f = use(c.file);
             return `<li><strong>${esc(c.title)}</strong><span>${esc(c.issuer)}</span>
@@ -282,7 +288,7 @@ function onePage() {
     const picked = (ids.length ? ids.map((id) => projects.find((p) => p.id === id)).filter(Boolean) : engineering).slice(0, 4);
     const cut = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; };
     const site = CFG.siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
-    const certs = certificates.slice(0, 6);
+    const certs = credentials.slice(0, 6);
     return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>${esc(name)}: one-page portfolio</title><meta name="robots" content="noindex">
 <style>
