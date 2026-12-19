@@ -18,9 +18,9 @@
     { "title": "SOLIDWORKS Additive Manufacturing Associate", "issuer": "Dassault Systèmes",
       "image": "additive-manufacturing-badge.png", "url": "https://www.credly.com/badges/284722b2-e31e-4c05-a237-6596cc3588fc" },
     { "title": "SOLIDWORKS Electrical Design Associate", "issuer": "Dassault Systèmes",
-      "image": "electrical-design-badge.png", "url": "" },
+      "image": "electrical-design-badge.png", "url": "https://www.credly.com/badges/00321c53-a4e2-4fdd-a174-3c3989e010e7" },
     { "title": "SOLIDWORKS PDM Associate", "issuer": "Dassault Systèmes",
-      "image": "pdm-badge.png", "url": "" }
+      "image": "pdm-badge.png", "url": "https://www.credly.com/badges/e33676df-04fd-477d-b183-bbaf58955a1d" }
   ],
   "_badges": "Digital badges shown at the top of Certificates & honours. Put the picture in static/ and give its file name.",
   "pdfProjects": [],
