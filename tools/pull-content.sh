@@ -12,3 +12,13 @@ git -C _source sparse-checkout set --no-cone \
   '/images/engineering/' '/images/graphic/' '/images/works/' '/images/certificates/' '/images/profile/' \
   '/models/' '/pdfs/edison-ochieng-cv.pdf' '/pdfs/*report*.pdf' '/fonts/' /favicon.svg /favicon.ico
 echo "Pulled $(git -C _source rev-parse --short HEAD) from $REPO"
+# The CV PDF is made from the online CV by the Nexus CAD Studio site (tools/build-cv-pdf.js there):
+# real text and clickable credential links. Use it; keep the old copy if it can't be fetched.
+CV_PDF="https://raw.githubusercontent.com/nexuscadstudio/nexuscadstudio.github.io/main/pdfs/edison-ochieng-cv.pdf"
+if curl -fsSL --retry 3 "$CV_PDF" -o _source/pdfs/edison-ochieng-cv.pdf.new; then
+  mv _source/pdfs/edison-ochieng-cv.pdf.new _source/pdfs/edison-ochieng-cv.pdf
+  echo "CV PDF from nexuscadstudio.github.io"
+else
+  rm -f _source/pdfs/edison-ochieng-cv.pdf.new
+  echo "Could not fetch the CV PDF; keeping the one in $REPO"
+fi
