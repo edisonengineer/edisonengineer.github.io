@@ -218,9 +218,15 @@ const home = page({
 
     ${credentials.length ? `<section class="section" id="certificates"><div class="wrap">
         <h2>Certificates &amp; honours</h2>
-        ${badges.length ? `<div class="badges">${badges.map((b) => `${b.url ? `<a class="badge" href="${esc(b.url)}" target="_blank" rel="noopener">` : '<div class="badge">'}
-            <img src="${esc(b.image)}" alt="${esc(b.title)} badge" width="104" height="104" loading="lazy">
-            <span><small>${b.url ? 'Verified badge' : 'Certification'}</small><strong>${esc(b.title)}</strong><span>${esc(b.issuer || '')}</span>${b.url ? '<u>Verify on Credly</u>' : ''}</span>${b.url ? '</a>' : '</div>'}`).join('')}</div>` : ''}
+        ${badges.length ? `<div class="badges">
+            <p class="badges-head"><strong>${esc(CFG.badgesTitle || 'Digital badges')}</strong> <span class="badges-count">${badges.length} earned</span><br>
+            <span>Issued by ${esc([...new Set(badges.map((b) => b.issuer).filter(Boolean))].join(', '))}. Select a badge to verify it on Credly.</span></p>
+            <ul>${badges.map((b) => {
+                const label = b.short || String(b.title).replace(/^(Certified )?SOLIDWORKS /i, '');
+                const inner = `<img src="${esc(b.image)}" alt="" width="96" height="96" loading="lazy"><span>${esc(label)}</span>${b.url ? '<u>Verify</u>' : ''}`;
+                return `<li>${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="${esc(b.title)}: verify on Credly">${inner}</a>` : `<div aria-label="${esc(b.title)}">${inner}</div>`}</li>`;
+            }).join('')}</ul>
+        </div>` : ''}
         <ul class="certs">${certificates.map((c) => {
             const f = use(c.file);
             return `<li><strong>${esc(c.title)}</strong><span>${esc(c.issuer)}</span>

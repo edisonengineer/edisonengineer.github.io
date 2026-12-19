@@ -12,6 +12,7 @@
   "categories": ["engineering"],
   "excludeProjects": [],
   "excludeCertificates": ["Certified SOLIDWORKS Associate (CSWA) Cert Prep", "CSWA Exam Preparation (SOLIDWORKS)"],
+  "badgesTitle": "SOLIDWORKS certifications",
   "badges": [
     { "title": "SOLIDWORKS Design Associate (CSWA)", "issuer": "Dassault Systèmes",
       "image": "cswa-design-badge.png", "url": "https://www.credly.com/badges/193d73c7-6bb7-4826-a5a5-3d6ace13dd12" },
@@ -22,7 +23,7 @@
     { "title": "SOLIDWORKS PDM Associate", "issuer": "Dassault Systèmes",
       "image": "pdm-badge.png", "url": "https://www.credly.com/badges/e33676df-04fd-477d-b183-bbaf58955a1d" }
   ],
-  "_badges": "Digital badges shown at the top of Certificates & honours. Put the picture in static/ and give its file name.",
+  "_badges": "Badge wall at the top of Certificates & honours, one tile per badge. Put the picture in static/ and give its file name.",
   "pdfProjects": [],
   "_pdfProjects": "Up to 4 project ids for the one-page PDF. Empty = the first 4 engineering projects in projectOrder.",
   "projectOrder": ["designathon-hub", "final-year-project", "kirdi-fabrication", "designathon-2026-hygiene-station", "coffee-machine", "ev-battery-cooling"],
